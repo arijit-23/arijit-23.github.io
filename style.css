@@ -334,6 +334,32 @@ section {
     grid-row: 1 / 3;
     padding: 48px;
     background: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-photo-wrap {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 180px;
+    height: 210px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-photo-wrap:hover .hero-photo {
+    transform: scale(1.05);
 }
 
 .hero-badge {
@@ -369,7 +395,22 @@ section {
     font-weight: 900;
     letter-spacing: -3px;
     line-height: 1.05;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
+}
+
+.hero-role {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-700);
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    background: var(--yellow-light);
+    border: 2px solid var(--yellow-dark);
+    border-radius: 100px;
+    display: inline-block;
 }
 
 .hero-subtitle {
@@ -811,6 +852,49 @@ section {
     background: var(--black);
 }
 
+/* ===== OTHER SKILLS GRID ===== */
+.other-skills-section {
+    padding: 60px 40px;
+}
+
+.other-skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card-other-skill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 28px;
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    transition: var(--transition-fast);
+}
+
+.card-other-skill:hover {
+    border-color: var(--yellow-dark);
+    box-shadow: 4px 4px 0px var(--yellow);
+    transform: translateY(-4px);
+}
+
+.other-skill-icon {
+    margin-bottom: 4px;
+}
+
+.other-skill-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--black);
+}
+
+.other-skill-desc {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
 /* ===== PROJECTS GRID ===== */
 .projects-grid {
     grid-template-columns: 1fr 1fr;
@@ -819,6 +903,21 @@ section {
 .bento-card[class*="card-project"] {
     padding: 0;
     overflow: hidden;
+    position: relative;
+}
+
+.project-link-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.project-content {
+    position: relative;
+    z-index: 2;
 }
 
 .project-visual {
@@ -978,6 +1077,56 @@ section {
     color: var(--gray-500);
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+.project-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--black);
+    text-decoration: none;
+    padding: 10px 20px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 100px;
+    transition: var(--transition-fast);
+    position: relative;
+    z-index: 3;
+}
+
+.project-github-link:hover {
+    background: var(--black);
+    color: var(--yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.project-github-link svg {
+    transition: var(--transition-fast);
+}
+
+.project-github-link:hover svg {
+    fill: var(--yellow);
+}
+
+.ai-icon-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-icon-visual svg {
+    animation: ai-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ai-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
 }
 
 /* ===== EXPERIENCE GRID ===== */
@@ -1340,11 +1489,19 @@ section {
     .approach-step {
         min-width: 45%;
     }
+
+    .other-skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 768px) {
     .navbar {
         padding: 14px 20px;
+    }
+
+    .other-skills-grid {
+        grid-template-columns: 1fr;
     }
 
     .nav-links {
@@ -1366,6 +1523,13 @@ section {
     .card-hero {
         grid-row: 1;
         padding: 28px;
+    }
+
+    .hero-photo-wrap {
+        width: 120px;
+        height: 140px;
+        top: 20px;
+        right: 20px;
     }
 
     .card-mckinsey {
